@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess | Game Night</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f4f2; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 4px 0 10px; font-size: 14px; max-width: 760px; }
+  a { color: #1a5fb4; }
+  #status { font-size: 13px; color: #555; margin-bottom: 8px; }
+  #stage { background: #fff; border: 1px solid #ccc; width: 1000px; height: 720px; position: relative; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>Chess</h1>
+<p>Two-player chess on a text board, with check, checkmate, stalemate and resigning. This version leaves out castling and en passant.</p>
+<p><b>How to play:</b> Type each move as four characters, starting square then ending square, for example e2e4, then press Enter. White pieces are capital letters (K Q R B N P) and black pieces are lowercase (k q r b n p).</p>
+
+<p><a href="index.html">&larr; All games</a></p>
+<div id="status">Loading Java runtime... the first load can take up to a minute.</div>
+<div id="stage"></div>
+<script src="https://cjrtnc.leaningtech.com/3.0/cj3loader.js"></script>
+<script>
+(async function () {
+  const status = document.getElementById("status");
+  try {
+    // /app/ maps to the web server root, so build the path to this page's folder
+    const dir = location.pathname.replace(/[^\/]*$/, "") + "chess/";
+    await cheerpjInit();
+    status.textContent = "Starting game...";
+    cheerpjCreateDisplay(1000, 720, document.getElementById("stage"));
+    await cheerpjRunMain("ConsoleLauncher", "/app" + dir + "chess.jar", "ChessMain");
+    status.textContent = "Game ended. Reload the page to play again.";
+  } catch (e) {
+    status.textContent = "Error: " + e;
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>
